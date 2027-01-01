@@ -17,6 +17,11 @@ from .direction import train_direction_model
 from .ranking import train_ranker
 from .records import Dataset
 
+#: Release tag for the measurement harness. Printed under every results table, so a
+#: number pasted into a slide or an email can be traced back to the code and the split
+#: that produced it. Measurements are only comparable within one tag.
+BUILD_TAG = "dtd.kestrel.2026-01"
+
 
 @dataclass
 class Measurement:
@@ -137,4 +142,7 @@ def format_table(rows: list[Measurement], metrics: tuple[str, ...], width: int =
     for row in rows:
         cells = "".join(f"{row.mean(m):>10.4f} ±{row.spread(m):>5.3f}" for m in metrics)
         lines.append(f"{row.label:<{width}}{cells}")
+    # A table without its build tag is a set of numbers with no way to tell which code
+    # produced them, which is how stale figures end up quoted as current ones.
+    lines.append(f"{'':<{width}}harness {BUILD_TAG}")
     return "\n".join(lines)

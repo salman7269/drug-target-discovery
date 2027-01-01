@@ -95,3 +95,17 @@ def test_ranker_is_reproducible(small_data):
     first = train_ranker(x_train, y_train, groups, names, rounds=40, seed=3).predict(x_test)
     second = train_ranker(x_train, y_train, groups, names, rounds=40, seed=3).predict(x_test)
     np.testing.assert_allclose(first, second)
+
+
+def test_results_tables_carry_the_harness_tag():
+    """A number quoted without its build tag cannot be checked against the code.
+
+    Measurements are only comparable within one release, so the tag travels with the
+    table rather than living in a README a reader may never open.
+    """
+    from drug_target.experiments import BUILD_TAG, Measurement, format_table
+
+    rows = [Measurement(label="baseline", values={"auc": [0.70, 0.72]})]
+    table = format_table(rows, ("auc",))
+    assert BUILD_TAG in table
+    assert "baseline" in table
