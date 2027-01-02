@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run the demo",
+      "detail": "The leakage study: what the headline number loses under an honest split",
+      "type": "shell",
+      "command": "python -m drug_target summary && python -m drug_target direction --seeds 2",
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Rank targets",
+      "detail": "The split by features grid, and what the ranker leans on",
+      "type": "shell",
+      "command": "python -m drug_target ranking --seeds 2 && python -m drug_target gains",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run the tests",
+      "type": "shell",
+      "command": "pytest -q",
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    }
+  ]
+}
